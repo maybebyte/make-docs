@@ -106,6 +106,8 @@ If the harness supports delegated workers, do not postpone delegation until the 
 
 ## Backlog Rules
 
+- In the source repository, root `docs/work/AGENTS.md`, `docs/assets/references/execution-workflow.md`, `docs/assets/references/output-contract.md`, `docs/assets/references/wave-model.md`, `docs/assets/templates/work-index.md`, and `docs/assets/templates/work-phase.md` are primary for backlog shape.
+- This bundled workflow is a projection for installed skill execution and fallback use when the root contracts are unavailable.
 - Work is always a directory in v2. Write the rebuild backlog to `docs/work/YYYY-MM-DD-w{W}-r{R}-<slug>/` with `00-index.md` plus one or more `0N-<phase>.md` files.
 - Keep the backlog dependency-ordered across the `0N-<phase>.md` files.
 - Include phase-level PRD traceability through `## Source PRD Docs`.

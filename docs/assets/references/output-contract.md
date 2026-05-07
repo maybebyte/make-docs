@@ -30,6 +30,8 @@ Use this contract to keep plan, PRD, and work document outputs consistent across
 
 Plan directories contain `00-overview.md` plus one or more `0N-<phase>.md` files. Work directories contain `00-index.md` plus one or more `0N-<phase>.md` files. See `docs/assets/references/wave-model.md` for the full naming pattern and `## Work Phase Structure Rules` below for work content requirements.
 
+For work backlog shape, use the active repo contract before fallback material: `docs/work/AGENTS.md`, `docs/assets/references/execution-workflow.md`, this output contract, `docs/assets/references/wave-model.md`, `docs/assets/templates/work-index.md`, and `docs/assets/templates/work-phase.md`. The approved plan supplies backlog content and phase ordering; archived examples, package skill projections, and `.agents` / `.claude` mirrors do not override these root contracts.
+
 For change-oriented plans and delta backlogs, carry the distinguishing context in the `<slug>` (for example `...-auth-recovery-change` or `...-notifications-delta`) rather than in the directory structure. Every plan and every work backlog uses the same W/R directory shape.
 
 ## PRD Lifecycle Rules
@@ -153,6 +155,8 @@ Risk-register items under `## Confirmed Drift`, `## Open Questions`, and `## Reb
 
 Every work backlog is a directory, not a single file.
 
+The repo-local work contracts and templates define this shape. Use the approved plan to fill phase content and traceability, and use skill-local or mirrored templates only as fallback projections when the root contract is unavailable.
+
 - The work directory is `docs/work/YYYY-MM-DD-w{W}-r{R}-<slug>/`.
 - It contains an index file `00-index.md` with:
   - `## Purpose`
@@ -205,6 +209,8 @@ Use `## Source Anchors` to aggregate the most important files that shaped the do
 ## Work Backlog Rule
 
 - Keep work out of `docs/prd/`.
+- Use `docs/work/AGENTS.md`, `execution-workflow.md`, `output-contract.md`, `wave-model.md`, `work-index.md`, and `work-phase.md` as the primary source of backlog shape.
+- Use the approved plan as the source of backlog content and phase order.
 - Every work backlog is a directory under `docs/work/` following the W/R naming pattern; link phase files back to the relevant PRD docs.
 - Organize phases and stages by dependency order, not by implementation convenience.
 - Include markdown task-list items and plain-bullet acceptance criteria in every stage.

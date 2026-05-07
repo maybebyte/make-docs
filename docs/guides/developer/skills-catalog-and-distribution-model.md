@@ -140,6 +140,8 @@ When updating the skills model:
 
 - change `packages/cli/skill-registry.json` first when the shipped inventory changes
 - keep registry descriptions aligned with the actual skill contract
+- edit packaged skill sources under `packages/skills/<skill>/` first, then sync `.agents/skills/<skill>/` and `.claude/skills/<skill>/` as parity outputs
+- do not make mirror-only skill edits unless the task specifically targets an installed mirror
 - verify both harness roots when adding assets
 - verify project and global scope behavior when changing install paths
 - keep user-facing skill lifecycle guidance in `docs/guides/user/skills-*.md`, not in CLI lifecycle guides

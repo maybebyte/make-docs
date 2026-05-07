@@ -9,7 +9,7 @@ description: Plan and reverse-engineer software repositories into a structured P
 
 Use this skill to turn a repository into a code-first, plain-English documentation set and rebuild backlog. Treat planning and execution as separate capabilities in one skill, with planning-first as the default unless the user explicitly approves direct execution. Treat `docs/prd/` as the single active PRD namespace for the repository and archive earlier PRD sets under `docs/assets/archive/prds/`. Treat decomposition as a delegation-first workflow because single-agent execution degrades quickly on context-heavy repos. When delegation is available, the coordinating agent is coordination-only and must not author or edit output documents.
 
-In this repository, the authoritative lifecycle rules live under `docs/assets/` during source authoring. The installed skill remains self-contained: it ships bundled local copies under `./references/`, `./assets/templates/`, and `./scripts/` so it does not depend on a consumer repo having this repository's root `docs/assets/` tree.
+In this repository, the authoritative lifecycle rules live under root `docs/assets/` and `docs/work/` during source authoring. When those root contracts are available, use them as the primary source for work backlog shape. The installed skill remains self-contained: it ships bundled local projections under `./references/`, `./assets/templates/`, and `./scripts/` so it does not depend on a consumer repo having this repository's root `docs/assets/` tree.
 
 ## Workflow
 
@@ -21,8 +21,9 @@ In this repository, the authoritative lifecycle rules live under `docs/assets/` 
 
 ## Bundled Assets
 
-- In this repository, `docs/assets/references/` and `docs/assets/templates/` define the authoritative lifecycle contract.
+- In this repository, root `docs/assets/references/`, `docs/assets/templates/`, and `docs/work/AGENTS.md` define the authoritative lifecycle and work backlog shape contract.
 - The installed skill uses its bundled local projections under `./references/` and `./assets/templates/`.
+- Mirrors under `.agents/skills/decompose-codebase/` and `.claude/skills/decompose-codebase/` are parity outputs from `packages/skills/decompose-codebase/`; do not edit them independently.
 - Paths such as `scripts/probe_environment.py` and `scripts/validate_output.py` refer to bundled skill-local assets, not repo-root utilities.
 
 ## Planning Mode
@@ -64,6 +65,7 @@ In this repository, the authoritative lifecycle rules live under `docs/assets/` 
 ## Output Contract
 
 - Follow [references/output-contract.md](./references/output-contract.md) exactly.
+- Inside this repository, prefer the root `docs/work/AGENTS.md`, `docs/assets/references/execution-workflow.md`, `docs/assets/references/output-contract.md`, `docs/assets/references/wave-model.md`, `docs/assets/templates/work-index.md`, and `docs/assets/templates/work-phase.md` when generating work backlog shape. Use bundled skill-local references and templates as installed-skill projections or fallback material when the root contracts are unavailable.
 - Write decomposition plans as directories under `docs/plans/YYYY-MM-DD-w{W}-r{R}-<slug>/` with `00-overview.md` plus one or more `0N-<phase>.md` files.
 - Keep exactly one active PRD set under `docs/prd/`.
 - Archive prior PRD sets under `docs/assets/archive/prds/YYYY-MM-DD/` or `docs/assets/archive/prds/YYYY-MM-DD-XX/`.
@@ -87,8 +89,9 @@ In this repository, the authoritative lifecycle rules live under `docs/assets/` 
 - Use [assets/templates/prd-reference.md](./assets/templates/prd-reference.md) for API, schema, config, and operations reference docs.
 - Use [assets/templates/prd-risk-register.md](./assets/templates/prd-risk-register.md) for `03-open-questions-and-risk-register.md`.
 - Use [assets/templates/prd-glossary.md](./assets/templates/prd-glossary.md) for `04-glossary.md`.
-- Use [assets/templates/rebuild-backlog-index.md](./assets/templates/rebuild-backlog-index.md) for `00-index.md` in the work directory.
-- Use [assets/templates/rebuild-backlog-phase.md](./assets/templates/rebuild-backlog-phase.md) for the `0N-<phase>.md` work phase files.
+- Use [assets/templates/rebuild-backlog-index.md](./assets/templates/rebuild-backlog-index.md) for `00-index.md` in the work directory when running from the bundled skill projection.
+- Use [assets/templates/rebuild-backlog-phase.md](./assets/templates/rebuild-backlog-phase.md) for the `0N-<phase>.md` work phase files when running from the bundled skill projection.
+- Inside this repository, root `docs/assets/templates/work-index.md` and `docs/assets/templates/work-phase.md` remain the primary authoring templates.
 
 ## Harness Guidance
 

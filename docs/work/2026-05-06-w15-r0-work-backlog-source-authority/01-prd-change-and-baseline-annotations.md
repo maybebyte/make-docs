@@ -19,9 +19,9 @@ This phase records the source-authority change in the active PRD namespace befor
 
 ### Tasks
 
-- [ ] t1: Create `docs/prd/14-revise-work-backlog-source-authority.md` from the revision change template.
-- [ ] t2: Define the source-priority ladder for plan-derived work backlog generation.
-- [ ] t3: Link the PRD change doc to the source design and W15 R0 plan.
+- [x] t1: Create `docs/prd/14-revise-work-backlog-source-authority.md` from the revision change template.
+- [x] t2: Define the source-priority ladder for plan-derived work backlog generation.
+- [x] t3: Link the PRD change doc to the source design and W15 R0 plan.
 
 ### Acceptance criteria
 
@@ -38,10 +38,10 @@ This phase records the source-authority change in the active PRD namespace befor
 
 ### Tasks
 
-- [ ] t4: Update `docs/prd/00-index.md` to include `docs/prd/14-revise-work-backlog-source-authority.md`.
-- [ ] t5: Add a focused change note to `docs/prd/09-dogfood-and-maintainer-operations.md` if it covers generated-doc, skill, or mirror maintenance workflows.
-- [ ] t6: Search for other baseline PRD docs that describe plan-to-work backlog generation and annotate only confirmed impacted docs.
-- [ ] t7: Record concrete risks or open questions in `docs/prd/03-open-questions-and-risk-register.md` only if discovered.
+- [x] t4: Update `docs/prd/00-index.md` to include `docs/prd/14-revise-work-backlog-source-authority.md`.
+- [x] t5: Add a focused change note to `docs/prd/09-dogfood-and-maintainer-operations.md` if it covers generated-doc, skill, or mirror maintenance workflows.
+- [x] t6: Search for other baseline PRD docs that describe plan-to-work backlog generation and annotate only confirmed impacted docs.
+- [x] t7: Record concrete risks or open questions in `docs/prd/03-open-questions-and-risk-register.md` only if discovered.
 
 ### Acceptance criteria
 
@@ -58,9 +58,9 @@ This phase records the source-authority change in the active PRD namespace befor
 
 ### Tasks
 
-- [ ] t8: Verify all new and edited PRD links resolve.
-- [ ] t9: Verify no active PRD files were renumbered.
-- [ ] t10: Reindex docs with `jdocmunch` after PRD edits.
+- [x] t8: Verify all new and edited PRD links resolve.
+- [x] t9: Verify no active PRD files were renumbered.
+- [x] t10: Reindex docs with `jdocmunch` after PRD edits.
 
 ### Acceptance criteria
 

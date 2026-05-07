@@ -17,9 +17,9 @@ This phase updates package skill text first, then syncs mirrors mechanically. It
 
 ### Tasks
 
-- [ ] t1: Update `packages/skills/decompose-codebase/SKILL.md` to describe root `docs/assets` contracts as primary inside this repo.
-- [ ] t2: Clarify that skill-local `references/` and `assets/templates/` are bundled projections for installed skill execution.
-- [ ] t3: Clarify that mirrors under `.agents` and `.claude` are parity outputs and should not be edited independently.
+- [x] t1: Update `packages/skills/decompose-codebase/SKILL.md` to describe root `docs/assets` contracts as primary inside this repo.
+- [x] t2: Clarify that skill-local `references/` and `assets/templates/` are bundled projections for installed skill execution.
+- [x] t3: Clarify that mirrors under `.agents` and `.claude` are parity outputs and should not be edited independently.
 
 ### Acceptance criteria
 
@@ -35,9 +35,9 @@ This phase updates package skill text first, then syncs mirrors mechanically. It
 
 ### Tasks
 
-- [ ] t4: Review `packages/skills/decompose-codebase/references/` for conflicting source-authority wording.
-- [ ] t5: Review `packages/skills/decompose-codebase/assets/templates/` for conflicting source-authority wording.
-- [ ] t6: Update only the package skill-local files that conflict with the new source-priority ladder.
+- [x] t4: Review `packages/skills/decompose-codebase/references/` for conflicting source-authority wording.
+- [x] t5: Review `packages/skills/decompose-codebase/assets/templates/` for conflicting source-authority wording.
+- [x] t6: Update only the package skill-local files that conflict with the new source-priority ladder.
 
 ### Acceptance criteria
 
@@ -53,9 +53,9 @@ This phase updates package skill text first, then syncs mirrors mechanically. It
 
 ### Tasks
 
-- [ ] t7: Sync `packages/skills/decompose-codebase/` into `.agents/skills/decompose-codebase/`.
-- [ ] t8: Sync `packages/skills/decompose-codebase/` into `.claude/skills/decompose-codebase/`.
-- [ ] t9: Verify no mirror-only edits remain.
+- [x] t7: Sync `packages/skills/decompose-codebase/` into `.agents/skills/decompose-codebase/`.
+- [x] t8: Sync `packages/skills/decompose-codebase/` into `.claude/skills/decompose-codebase/`.
+- [x] t9: Verify no mirror-only edits remain.
 
 ### Acceptance criteria
 
@@ -71,9 +71,9 @@ This phase updates package skill text first, then syncs mirrors mechanically. It
 
 ### Tasks
 
-- [ ] t10: Review `packages/skills/decompose-codebase/scripts/validate_output.py` for assumptions affected by the source-authority wording.
-- [ ] t11: Avoid validator edits unless existing checks conflict with the updated contract.
-- [ ] t12: Update validator tests only if validator behavior changes.
+- [x] t10: Review `packages/skills/decompose-codebase/scripts/validate_output.py` for assumptions affected by the source-authority wording.
+- [x] t11: Avoid validator edits unless existing checks conflict with the updated contract.
+- [x] t12: Update validator tests only if validator behavior changes.
 
 ### Acceptance criteria
 

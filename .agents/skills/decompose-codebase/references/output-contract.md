@@ -34,6 +34,8 @@ Work directories contain:
 - `00-index.md`
 - one or more `0N-<phase>.md` files
 
+In the source repository, use root `docs/work/AGENTS.md`, `docs/assets/references/execution-workflow.md`, root `docs/assets/references/output-contract.md`, `docs/assets/references/wave-model.md`, `docs/assets/templates/work-index.md`, and `docs/assets/templates/work-phase.md` as the primary work backlog shape contract. This bundled output contract is a projection for installed skill execution and fallback use.
+
 ## PRD Lifecycle Rules
 
 - `docs/prd/` contains one active PRD set only.
@@ -153,6 +155,7 @@ Use `## Source Anchors` to aggregate the most important files that shaped the do
 ## Work Backlog Rule
 
 - Keep rebuild work out of `docs/prd/`.
+- Treat root work contracts and templates as the primary backlog-shape authority inside this repository; use this skill-local contract as the bundled installed-skill projection.
 - Every rebuild backlog is a directory under `docs/work/YYYY-MM-DD-w{W}-r{R}-<slug>/`.
 - Use `00-index.md` as the entry point and `0N-<phase>.md` files for dependency-ordered phase detail.
 - Link backlog phases back to the relevant PRD docs.

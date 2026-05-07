@@ -17,10 +17,10 @@ This phase updates focused tests only where the guidance change affects parity, 
 
 ### Tasks
 
-- [ ] t1: Review `packages/cli/tests/consistency.test.ts` for root, package, and mirror parity expectations.
-- [ ] t2: Update consistency tests only if the source-authority wording changes expected parity relationships.
-- [ ] t3: Review `packages/cli/src/renderers.ts` only if generated router text needs to mention source-authority behavior.
-- [ ] t4: Review `packages/cli/tests/skill-catalog.test.ts` and `packages/cli/tests/skill-registry.test.ts` only if skill metadata or packaged assets changed.
+- [x] t1: Review `packages/cli/tests/consistency.test.ts` for root, package, and mirror parity expectations.
+- [x] t2: Update consistency tests only if the source-authority wording changes expected parity relationships.
+- [x] t3: Review `packages/cli/src/renderers.ts` only if generated router text needs to mention source-authority behavior.
+- [x] t4: Review `packages/cli/tests/skill-catalog.test.ts` and `packages/cli/tests/skill-registry.test.ts` only if skill metadata or packaged assets changed.
 
 ### Acceptance criteria
 
@@ -36,12 +36,12 @@ This phase updates focused tests only where the guidance change affects parity, 
 
 ### Tasks
 
-- [ ] t5: Run `python3 -B packages/skills/decompose-codebase/scripts/test_validate_output.py`.
-- [ ] t6: Run `npm test -w make-docs -- consistency renderers install skill-catalog skill-registry`.
-- [ ] t7: Run `npm run build -w make-docs`.
-- [ ] t8: Run `bash scripts/check-instruction-routers.sh`.
-- [ ] t9: Run `bash scripts/check-wave-numbering.sh`.
-- [ ] t10: Run `git diff --check`.
+- [x] t5: Run `python3 -B packages/skills/decompose-codebase/scripts/test_validate_output.py`.
+- [x] t6: Run `npm test -w make-docs -- consistency renderers install skill-catalog skill-registry`.
+- [x] t7: Run `npm run build -w make-docs`.
+- [x] t8: Run `bash scripts/check-instruction-routers.sh`.
+- [x] t9: Run `bash scripts/check-wave-numbering.sh`.
+- [x] t10: Run `git diff --check`.
 
 ### Acceptance criteria
 
@@ -57,9 +57,9 @@ This phase updates focused tests only where the guidance change affects parity, 
 
 ### Tasks
 
-- [ ] t11: Scan docs and skill text for stale wording that implies `decompose-codebase` is the primary backlog-shape authority.
-- [ ] t12: Scan docs and skill text for stale wording that implies `.agents` or `.claude` mirrors are independent sources.
-- [ ] t13: Scan for stale `rebuild-backlog-*` wording where it conflicts with the active `work-index.md` and `work-phase.md` naming.
+- [x] t11: Scan docs and skill text for stale wording that implies `decompose-codebase` is the primary backlog-shape authority.
+- [x] t12: Scan docs and skill text for stale wording that implies `.agents` or `.claude` mirrors are independent sources.
+- [x] t13: Scan for stale `rebuild-backlog-*` wording where it conflicts with the active `work-index.md` and `work-phase.md` naming.
 
 ### Acceptance criteria
 
@@ -75,10 +75,10 @@ This phase updates focused tests only where the guidance change affects parity, 
 
 ### Tasks
 
-- [ ] t14: Reindex docs with `jdocmunch` after docs and history edits.
-- [ ] t15: Reindex code with `jcodemunch` after implementation if code-indexed review is needed.
-- [ ] t16: Create `docs/assets/history/` records for completed implementation phases.
-- [ ] t17: Summarize validation evidence and remaining risks for handoff.
+- [x] t14: Reindex docs with `jdocmunch` after docs and history edits.
+- [x] t15: Reindex code with `jcodemunch` after implementation if code-indexed review is needed.
+- [x] t16: Create `docs/assets/history/` records for completed implementation phases.
+- [x] t17: Summarize validation evidence and remaining risks for handoff.
 
 ### Acceptance criteria
 

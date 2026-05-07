@@ -11,6 +11,9 @@ Output target for implementation backlogs. In v2, every backlog is a **directory
 
 ## Agent Instructions
 
+- Before writing, use this source-authority order for backlog shape: this file, `docs/assets/references/execution-workflow.md`, `docs/assets/references/output-contract.md`, `docs/assets/references/wave-model.md`, `docs/assets/templates/work-index.md`, and `docs/assets/templates/work-phase.md`.
+- Use the approved plan as the content driver for phases, dependencies, acceptance criteria, validation hints, and traceability; the root work contracts and templates define the backlog shape.
+- Treat archived examples as examples only, package skill files as bundled projections for installed skill execution, and `.agents` / `.claude` mirrors as parity outputs rather than independent authoring sources.
 - Before writing, read `docs/assets/references/execution-workflow.md` and copy the matching template from `docs/assets/templates/` (`work-index.md` for `00-index.md`; `work-phase.md` for phase files).
 - In phase files, preserve markdown task syntax in `### Tasks` (`- [ ] t1: ...`) and keep `### Acceptance criteria` as plain bullets.
 - Always create work as a directory; never a flat `.md` file.

@@ -1,6 +1,6 @@
 # Phase {{PHASE_NUMBER}}: {{PHASE_TITLE}}
 
-> Shape for `0N-<phase>.md` files inside a work directory. See `docs/assets/references/wave-model.md` for W/R semantics.
+> Bundled installed-skill projection for `0N-<phase>.md` files inside a work directory. Inside the source repository, root `docs/assets/templates/work-phase.md` is the primary authoring template. See `docs/assets/references/wave-model.md` for W/R semantics.
 
 ## Purpose
 

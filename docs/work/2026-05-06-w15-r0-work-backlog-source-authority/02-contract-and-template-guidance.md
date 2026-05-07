@@ -17,9 +17,9 @@ This phase clarifies the root source-priority ladder in `docs/work/AGENTS.md` an
 
 ### Tasks
 
-- [ ] t1: Add a source-authority note to `docs/work/AGENTS.md`.
-- [ ] t2: State that `docs/work/AGENTS.md`, `execution-workflow.md`, `output-contract.md`, `wave-model.md`, `work-index.md`, and `work-phase.md` are primary for backlog shape.
-- [ ] t3: Clarify that approved plans drive backlog content and phase structure.
+- [x] t1: Add a source-authority note to `docs/work/AGENTS.md`.
+- [x] t2: State that `docs/work/AGENTS.md`, `execution-workflow.md`, `output-contract.md`, `wave-model.md`, `work-index.md`, and `work-phase.md` are primary for backlog shape.
+- [x] t3: Clarify that approved plans drive backlog content and phase structure.
 
 ### Acceptance criteria
 
@@ -35,9 +35,9 @@ This phase clarifies the root source-priority ladder in `docs/work/AGENTS.md` an
 
 ### Tasks
 
-- [ ] t4: Update `docs/assets/references/execution-workflow.md` backlog rules with the source-priority ladder.
-- [ ] t5: Update `docs/assets/references/output-contract.md` only if required-path or work-output guidance needs a source-authority note.
-- [ ] t6: Preserve existing active-set evolution and delta backlog rules.
+- [x] t4: Update `docs/assets/references/execution-workflow.md` backlog rules with the source-priority ladder.
+- [x] t5: Update `docs/assets/references/output-contract.md` only if required-path or work-output guidance needs a source-authority note.
+- [x] t6: Preserve existing active-set evolution and delta backlog rules.
 
 ### Acceptance criteria
 
@@ -53,9 +53,9 @@ This phase clarifies the root source-priority ladder in `docs/work/AGENTS.md` an
 
 ### Tasks
 
-- [ ] t7: Review `docs/assets/templates/work-index.md` for source-authority wording needs.
-- [ ] t8: Review `docs/assets/templates/work-phase.md` for source-authority wording needs.
-- [ ] t9: Make minimal template edits only if template comments currently leave the authority order ambiguous.
+- [x] t7: Review `docs/assets/templates/work-index.md` for source-authority wording needs.
+- [x] t8: Review `docs/assets/templates/work-phase.md` for source-authority wording needs.
+- [x] t9: Make minimal template edits only if template comments currently leave the authority order ambiguous.
 
 ### Acceptance criteria
 

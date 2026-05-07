@@ -42,6 +42,10 @@ Finally, the subsystem integrates with repo hygiene and release prep. The root w
 
 ## Rebuild Notes
 
+### Change Notes
+
+- Superseded by [14-revise-work-backlog-source-authority.md](./14-revise-work-backlog-source-authority.md) for plan-derived `docs/work/` backlog generation, which now treats repo-local work contracts and templates as the primary backlog-shape authority before skills, archived examples, or mirrored skill assets.
+
 A clean-room rebuild needs to preserve the idea that the repo-root `docs/` tree is part of the product validation loop, not merely contributor notes. That means preserving the template-as-source-of-truth rule from `packages/docs/README.md:50-60`, the sibling-first development resolver in `packages/cli/src/utils.ts:33-55`, and the manual re-seed workflow in `packages/docs/README.md:86-121`.
 
 Do not move runtime state back under `docs/`. The current contract puts `.make-docs/manifest.json` and `.make-docs/conflicts/` at the project root (`packages/cli/src/manifest.ts:18-20`, `README.md:46`, `packages/docs/README.md:48`), and older hidden-path layouts survive only in migration records under `docs/`.
@@ -69,5 +73,6 @@ Candidate items that should also surface in `03-open-questions-and-risk-register
 - `scripts/check-wave-numbering.sh`
 - `scripts/copy-template-to-cli.mjs`
 - `scripts/smoke-pack.mjs`
+- `docs/prd/14-revise-work-backlog-source-authority.md`
 - `docs/assets/archive/plans/2026-04-16-w2-r0-guide-structure-contract/04-migration-and-reseed.md`
 - `docs/assets/archive/plans/2026-04-22-w9-r1-docs-assets-resource-namespace/04-dogfood-docs-migration.md`

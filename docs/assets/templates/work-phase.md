@@ -1,6 +1,6 @@
 # Phase {{PHASE_NUMBER}}: {{PHASE_TITLE}}
 
-> Shape for `0N-<phase>.md` files inside a work directory. See `docs/assets/references/wave-model.md` for W/R semantics.
+> Root repo shape for `0N-<phase>.md` files inside a work directory. Use it with `docs/work/AGENTS.md`, `execution-workflow.md`, `output-contract.md`, and `wave-model.md`; the approved plan supplies phase content, dependencies, and validation hints.
 
 ## Purpose
 

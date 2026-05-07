@@ -138,6 +138,9 @@ For active-set evolution, prefer these separate write scopes when possible:
 
 ## Backlog Rules
 
+- Backlog shape authority comes from the active repo contract first: `docs/work/AGENTS.md`, this workflow, `output-contract.md`, `wave-model.md`, `docs/assets/templates/work-index.md`, and `docs/assets/templates/work-phase.md`.
+- The approved plan drives backlog content, phase structure, dependencies, worker boundaries, acceptance criteria, and validation hints.
+- Archived backlogs are examples only. Package skill references/templates are bundled projections for installed skill execution, and `.agents` / `.claude` mirrors are parity outputs rather than independent backlog-shape sources.
 - Work is always a directory in v2. Full-set generation writes `docs/work/YYYY-MM-DD-w{W}-r{R}-<slug>/` containing `00-index.md` plus `0N-<phase>.md` phase files.
 - Active-set evolution writes `docs/work/YYYY-MM-DD-w{W}-r{R}-<slug>/` as a delta backlog directory containing `00-index.md` plus `0N-<phase>.md` phase files.
 - Plans use the same form: `docs/plans/YYYY-MM-DD-w{W}-r{R}-<slug>/` containing `00-overview.md` plus `0N-<phase>.md` phase files.

@@ -1,0 +1,139 @@
+{
+  "commitPolicy": "draft-only",
+  "createdAt": "2026-05-07T16:43:53+00:00",
+  "mode": "wave",
+  "nextPhasePath": null,
+  "phases": {
+    "01-prd-change-and-baseline-annotations.md": {
+      "closeout": {
+        "status": "passed"
+      },
+      "commit": {
+        "status": "skipped"
+      },
+      "notes": [
+        {
+          "at": "2026-05-07T16:48:35+00:00",
+          "text": "Draft-only P1 closeout; no code changes, so review not required."
+        }
+      ],
+      "phasePath": "docs/work/2026-05-06-w15-r0-work-backlog-source-authority/01-prd-change-and-baseline-annotations.md",
+      "push": {
+        "status": "skipped"
+      },
+      "review": {
+        "required": false,
+        "status": "not-required"
+      },
+      "status": "complete",
+      "validation": {
+        "commands": [
+          "git diff --check",
+          "bash scripts/check-instruction-routers.sh"
+        ],
+        "status": "passed"
+      }
+    },
+    "02-contract-and-template-guidance.md": {
+      "closeout": {
+        "status": "passed"
+      },
+      "commit": {
+        "status": "skipped"
+      },
+      "notes": [
+        {
+          "at": "2026-05-07T16:53:34+00:00",
+          "text": "Draft-only P2 closeout; no code changes, so review not required."
+        }
+      ],
+      "phasePath": "docs/work/2026-05-06-w15-r0-work-backlog-source-authority/02-contract-and-template-guidance.md",
+      "push": {
+        "status": "skipped"
+      },
+      "review": {
+        "required": false,
+        "status": "not-required"
+      },
+      "status": "complete",
+      "validation": {
+        "commands": [
+          "git diff --check",
+          "bash scripts/check-instruction-routers.sh"
+        ],
+        "status": "passed"
+      }
+    },
+    "03-skill-projection-and-mirror-alignment.md": {
+      "closeout": {
+        "status": "passed"
+      },
+      "commit": {
+        "status": "skipped"
+      },
+      "notes": [
+        {
+          "at": "2026-05-07T16:59:25+00:00",
+          "text": "Draft-only P3 closeout; validator reviewed via jcodemunch, package script unchanged; mirror code synced mechanically."
+        }
+      ],
+      "phasePath": "docs/work/2026-05-06-w15-r0-work-backlog-source-authority/03-skill-projection-and-mirror-alignment.md",
+      "push": {
+        "status": "skipped"
+      },
+      "review": {
+        "required": true,
+        "status": "passed"
+      },
+      "status": "complete",
+      "validation": {
+        "commands": [
+          "python3 -B packages/skills/decompose-codebase/scripts/test_validate_output.py",
+          "npm test -w make-docs -- consistency install skill-catalog skill-registry",
+          "git diff --check",
+          "bash scripts/check-instruction-routers.sh"
+        ],
+        "status": "passed"
+      }
+    },
+    "04-tests-work-backlog-and-validation.md": {
+      "closeout": {
+        "status": "passed"
+      },
+      "commit": {
+        "status": "skipped"
+      },
+      "notes": [
+        {
+          "at": "2026-05-07T17:02:17+00:00",
+          "text": "Draft-only P4 closeout; final validation passed, no commit or push by user request."
+        }
+      ],
+      "phasePath": "docs/work/2026-05-06-w15-r0-work-backlog-source-authority/04-tests-work-backlog-and-validation.md",
+      "push": {
+        "status": "skipped"
+      },
+      "review": {
+        "required": true,
+        "status": "passed"
+      },
+      "status": "complete",
+      "validation": {
+        "commands": [
+          "python3 -B packages/skills/decompose-codebase/scripts/test_validate_output.py",
+          "npm test -w make-docs -- consistency renderers install skill-catalog skill-registry",
+          "npm run build -w make-docs",
+          "bash scripts/check-instruction-routers.sh",
+          "bash scripts/check-wave-numbering.sh",
+          "git diff --check"
+        ],
+        "status": "passed"
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "target": "W15 R0",
+  "updatedAt": "2026-05-07T17:02:17+00:00",
+  "waveDir": "/Users/tylerkneisly/Developer/Source/Tyler/Projects/make-docs/docs/work/2026-05-06-w15-r0-work-backlog-source-authority",
+  "waveSlug": "2026-05-06-w15-r0-work-backlog-source-authority"
+}
