@@ -1,0 +1,296 @@
+#!/usr/bin/env python3
+"""Property tests for closeout-commit fast-path helper scripts."""
+
+from __future__ import annotations
+
+import re
+import string
+import unittest
+from typing import Any
+
+from hypothesis import given, settings, strategies as st
+
+import closeout_history
+import closeout_probe
+import closeout_validate
+
+
+PROPERTY_SETTINGS = settings(max_examples=100, deadline=None)
+
+PATH_SEGMENT = st.text(
+    alphabet=string.ascii_lowercase + string.ascii_uppercase + string.digits + "-_",
+    min_size=1,
+    max_size=12,
+)
+PATH = st.lists(PATH_SEGMENT, min_size=1, max_size=4).map("/".join)
+NAME_STATUS = st.sampled_from(["M", "A", "D", "T", "U", "R100", "R075", "C100"])
+PORCELAIN_STATUS = st.sampled_from(list(" MADRCU!"))
+COMMAND_TEXT = st.text(
+    alphabet=string.ascii_letters + string.digits + " -_./:=+",
+    min_size=0,
+    max_size=40,
+)
+COORDINATE = st.fixed_dictionaries(
+    {
+        "w": st.integers(min_value=0, max_value=500),
+        "r": st.integers(min_value=0, max_value=500),
+        "p": st.one_of(st.none(), st.integers(min_value=1, max_value=500)),
+    }
+)
+
+
+def coordinate_path(w: int, r: int, p: int, t: int, source_id: int) -> str:
+    return f"docs/work/2026-06-06-w{w}-r{r}-source-{source_id}/{p:02d}-t{t}-phase.md"
+
+
+def expected_coordinate_label(coordinate: dict[str, int | None]) -> str:
+    parts = [f"W{coordinate['w']}", f"R{coordinate['r']}"]
+    if coordinate.get("p") is not None:
+        parts.append(f"P{coordinate['p']}")
+    return " ".join(parts)
+
+
+def expected_coordinate_slug(coordinate: dict[str, int | None]) -> str:
+    parts = [f"w{coordinate['w']}", f"r{coordinate['r']}"]
+    if coordinate.get("p") is not None:
+        parts.append(f"p{coordinate['p']}")
+    return "-".join(parts)
+
+
+class CloseoutProbeProperties(unittest.TestCase):
+    @PROPERTY_SETTINGS
+    @given(records=st.lists(st.tuples(NAME_STATUS, PATH), max_size=20), staged=st.booleans())
+    def test_parse_name_status_records_have_required_fields_and_stage_inverse(
+        self, records: list[tuple[str, str]], staged: bool
+    ) -> None:
+        output = "\n".join(f"{status}\t{path}" for status, path in records)
+
+        parsed = closeout_probe.parse_name_status(output, staged)
+
+        for record in parsed.values():
+            self.assertTrue({"path", "gitStatus", "staged", "unstaged"}.issubset(record))
+            self.assertEqual(record["path"], next(path for path, value in parsed.items() if value is record))
+            self.assertEqual(record["staged"], staged)
+            self.assertEqual(record["unstaged"], not staged)
+
+    @PROPERTY_SETTINGS
+    @given(staged=st.booleans(), status=st.sampled_from(["R100", "R075", "C100"]), old_path=PATH)
+    def test_parse_name_status_rename_rows_use_final_path(
+        self, staged: bool, status: str, old_path: str
+    ) -> None:
+        new_path = f"{old_path}-renamed"
+        output = f"{status}\t{old_path}\t{new_path}\n"
+
+        parsed = closeout_probe.parse_name_status(output, staged)
+
+        self.assertEqual(list(parsed), [new_path])
+        self.assertEqual(parsed[new_path]["path"], new_path)
+        self.assertEqual(parsed[new_path]["gitStatus"], status)
+
+    @PROPERTY_SETTINGS
+    @given(paths=st.lists(PATH, max_size=20))
+    def test_parse_status_short_untracked_entries(self, paths: list[str]) -> None:
+        output = "\n".join(f"?? {path}" for path in paths)
+
+        entries = closeout_probe.parse_status_short(output)
+
+        self.assertEqual(
+            entries,
+            [{"path": path, "index": "?", "workingTree": "?"} for path in paths],
+        )
+
+    @PROPERTY_SETTINGS
+    @given(entries=st.lists(st.tuples(PORCELAIN_STATUS, PORCELAIN_STATUS, PATH), max_size=20))
+    def test_parse_status_short_two_column_entries_preserve_statuses(
+        self, entries: list[tuple[str, str, str]]
+    ) -> None:
+        output = "\n".join(f"{index}{working_tree} {path}" for index, working_tree, path in entries)
+
+        parsed = closeout_probe.parse_status_short(output)
+
+        self.assertEqual(
+            parsed,
+            [
+                {"path": path, "index": index, "workingTree": working_tree}
+                for index, working_tree, path in entries
+            ],
+        )
+
+    @PROPERTY_SETTINGS
+    @given(
+        case=st.sampled_from(
+            [
+                ("packages/cli/src/", "code"),
+                ("packages/cli/bin/", "code"),
+                ("packages/cli/tests/", "tests"),
+                ("packages/skills/example/", "skill"),
+                (".agents/skills/example/", "skill"),
+                (".claude/skills/example/", "skill"),
+                ("docs/", "docs"),
+                ("packages/docs/template/docs/", "docs"),
+            ]
+        ),
+        tail=PATH_SEGMENT,
+    )
+    def test_classify_path_generated_prefixes(self, case: tuple[str, str], tail: str) -> None:
+        prefix, expected = case
+
+        self.assertEqual(closeout_probe.classify_path(f"{prefix}{tail}.md"), expected)
+
+    @PROPERTY_SETTINGS
+    @given(
+        case=st.sampled_from(
+            [
+                (".test.ts", "tests"),
+                (".spec.ts", "tests"),
+                ("_test.py", "tests"),
+                ("test_validate_output.py", "tests"),
+                (".json", "config"),
+                (".yaml", "config"),
+                (".yml", "config"),
+                (".toml", "config"),
+                (".ts", "code"),
+                (".tsx", "code"),
+                (".js", "code"),
+                (".py", "code"),
+                (".rs", "code"),
+                (".sh", "code"),
+            ]
+        ),
+        stem=PATH_SEGMENT,
+    )
+    def test_classify_path_generated_suffixes(self, case: tuple[str, str], stem: str) -> None:
+        suffix, expected = case
+
+        self.assertEqual(closeout_probe.classify_path(f"sandbox/{stem}-generated{suffix}"), expected)
+
+    @PROPERTY_SETTINGS
+    @given(
+        records=st.lists(
+            st.tuples(
+                st.integers(min_value=0, max_value=200),
+                st.integers(min_value=0, max_value=200),
+                st.integers(min_value=1, max_value=99),
+                st.integers(min_value=1, max_value=200),
+                st.integers(min_value=0, max_value=20),
+            ),
+            max_size=30,
+        )
+    )
+    def test_extract_coordinates_deduplicates_by_coordinate_and_source(
+        self, records: list[tuple[int, int, int, int, int]]
+    ) -> None:
+        paths = [coordinate_path(w, r, p, t, source_id) for w, r, p, t, source_id in records]
+        expected: list[tuple[int, int, int, int, str]] = []
+        seen: set[tuple[int, int, int, int, str]] = set()
+        for w, r, p, t, source_id in records:
+            path = coordinate_path(w, r, p, t, source_id)
+            key = (w, r, p, t, path)
+            if key not in seen:
+                seen.add(key)
+                expected.append(key)
+
+        coordinates = closeout_probe.extract_coordinates(paths)
+
+        self.assertEqual(
+            [(item["w"], item["r"], item["p"], item["t"], item["source"]) for item in coordinates],
+            expected,
+        )
+
+    @PROPERTY_SETTINGS
+    @given(
+        paths=st.lists(
+            st.one_of(
+                st.sampled_from(
+                    [
+                        "packages/skills/decompose-codebase/scripts/validate_output.py",
+                        "packages/skills/closeout-commit/scripts/closeout_probe.py",
+                        "packages/skills/closeout-phase/scripts/closeout_probe.py",
+                        "packages/cli/src/index.ts",
+                        "packages/cli/tests/install.test.ts",
+                        "docs/guides/developer/example.md",
+                        "packages/docs/template/docs/example.md",
+                        "crates/demo/src/lib.rs",
+                        "package.json",
+                    ]
+                ),
+                PATH.map(lambda value: f"misc/{value}.txt"),
+            ),
+            max_size=25,
+        )
+    )
+    def test_validation_hints_are_deduplicated_and_include_diff_check(self, paths: list[str]) -> None:
+        files = [{"path": path, "category": closeout_probe.classify_path(path)} for path in paths]
+
+        commands = closeout_probe.validation_hints(files, None)
+
+        self.assertIn("git diff --check", commands)
+        self.assertEqual(commands, list(dict.fromkeys(commands)))
+
+
+class CloseoutValidateProperties(unittest.TestCase):
+    @PROPERTY_SETTINGS
+    @given(
+        hints=st.lists(
+            st.one_of(
+                st.sampled_from(["git diff --check", "npm test", "python3 -B script.py", ""]),
+                COMMAND_TEXT,
+                st.integers(),
+                st.none(),
+            ),
+            max_size=30,
+        )
+    )
+    def test_commands_from_probe_preserves_order_deduplicates_and_appends_diff_check(
+        self, hints: list[Any]
+    ) -> None:
+        expected: list[str] = []
+        for command in hints:
+            if isinstance(command, str) and command not in expected:
+                expected.append(command)
+        if "git diff --check" not in expected:
+            expected.append("git diff --check")
+
+        self.assertEqual(closeout_validate.commands_from_probe({"validationHints": hints}), expected)
+
+
+class CloseoutHistoryProperties(unittest.TestCase):
+    @PROPERTY_SETTINGS
+    @given(value=st.text(max_size=120))
+    def test_slugify_returns_lowercase_slug_or_closeout(self, value: str) -> None:
+        slug = closeout_history.slugify(value)
+
+        self.assertTrue(re.fullmatch(r"[a-z0-9-]+", slug), slug)
+        self.assertEqual(slug, slug.lower())
+        self.assertEqual(slug.strip("-"), slug)
+
+    @PROPERTY_SETTINGS
+    @given(
+        use_phase=st.booleans(),
+        phase_coordinate=COORDINATE,
+        probe_coordinates=st.lists(COORDINATE, max_size=5),
+    )
+    def test_coordinate_label_and_slug_agree_on_available_coordinates(
+        self,
+        use_phase: bool,
+        phase_coordinate: dict[str, int | None],
+        probe_coordinates: list[dict[str, int | None]],
+    ) -> None:
+        phase = {"coordinate": phase_coordinate} if use_phase else {}
+        probe = {"coordinates": probe_coordinates}
+        expected = phase_coordinate if use_phase else (probe_coordinates[0] if probe_coordinates else None)
+
+        label = closeout_history.coordinate_label(probe, phase)
+        slug = closeout_history.coordinate_slug(probe, phase)
+
+        if expected is None:
+            self.assertEqual(label, "Uncoordinated")
+            self.assertIsNone(slug)
+        else:
+            self.assertEqual(label, expected_coordinate_label(expected))
+            self.assertEqual(slug, expected_coordinate_slug(expected))
+            self.assertEqual(label.lower().replace(" ", "-"), slug)
+
+
+if __name__ == "__main__":
+    unittest.main()
