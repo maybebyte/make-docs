@@ -225,6 +225,13 @@ just smoke-pack             # pack the CLI and exercise the installer end-to-end
 just check-instruction-routers  # validate AGENTS.md / CLAUDE.md pairs across the repo
 ```
 
+For Python helper scripts, install the development test extra and run the direct Python test runner:
+
+```bash
+python3 -m pip install -e '.[test]'
+python3 -B scripts/run-python-tests.py
+```
+
 Fallbacks without `just`:
 
 ```bash

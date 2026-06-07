@@ -42,6 +42,33 @@ COORDINATE = st.fixed_dictionaries(
     }
 )
 GUIDE_TOKENS = ["alpha", "bravo", "charlie", "delta", "echo", "foxtrot", "golf", "hotel"]
+CONSOLIDATED_PYTHON_RUNNER = "python3 -B scripts/run-python-tests.py"
+PYTHON_HELPER_PATH = st.one_of(
+    st.builds(
+        lambda skill, script: f"packages/skills/{skill}/scripts/{script}.py",
+        PATH_SEGMENT,
+        PATH_SEGMENT,
+    ),
+    st.builds(lambda name: f"packages/docs/tests/test_{name}.py", PATH_SEGMENT),
+    st.just("packages/docs/template/.make-docs/scripts/check_path_hygiene.py"),
+    st.just("scripts/run-python-tests.py"),
+    st.just("pyproject.toml"),
+)
+NON_PYTHON_NON_HELPER_PATH = st.one_of(
+    st.builds(lambda skill: f"packages/skills/{skill}/SKILL.md", PATH_SEGMENT),
+    st.builds(
+        lambda skill, script: f"packages/skills/{skill}/scripts/{script}.md",
+        PATH_SEGMENT,
+        PATH_SEGMENT,
+    ),
+    st.builds(lambda name: f"packages/docs/tests/helper_{name}.py", PATH_SEGMENT),
+    st.builds(lambda name: f"docs/guides/developer/{name}.md", PATH_SEGMENT),
+    st.builds(lambda name: f"scripts/{name}.sh", PATH_SEGMENT),
+    st.builds(
+        lambda name: f"packages/docs/template/.make-docs/scripts/helper_{name}.py",
+        PATH_SEGMENT,
+    ),
+)
 
 
 def coordinate_path(w: int, r: int, p: int, t: int, source_id: int) -> str:
@@ -201,6 +228,42 @@ class CloseoutProbeProperties(unittest.TestCase):
             [(item["w"], item["r"], item["p"], item["t"], item["source"]) for item in coordinates],
             expected,
         )
+
+    @PROPERTY_SETTINGS
+    @given(paths=st.lists(PYTHON_HELPER_PATH, min_size=1, max_size=15))
+    def test_python_helper_changes_trigger_consolidated_runner_when_available(
+        self, paths: list[str]
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            runner = root / "scripts" / "run-python-tests.py"
+            runner.parent.mkdir(parents=True)
+            runner.write_text("#!/usr/bin/env python3\n", encoding="utf-8")
+            files = [{"path": path, "category": closeout_probe.classify_path(path)} for path in paths]
+
+            commands = closeout_probe.validation_hints(files, root)
+
+        self.assertIn(CONSOLIDATED_PYTHON_RUNNER, commands)
+        self.assertIn("git diff --check", commands)
+        self.assertEqual(commands, list(dict.fromkeys(commands)))
+
+    @PROPERTY_SETTINGS
+    @given(paths=st.lists(NON_PYTHON_NON_HELPER_PATH, min_size=1, max_size=15))
+    def test_non_python_non_helper_changes_do_not_trigger_consolidated_runner_by_themselves(
+        self, paths: list[str]
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            runner = root / "scripts" / "run-python-tests.py"
+            runner.parent.mkdir(parents=True)
+            runner.write_text("#!/usr/bin/env python3\n", encoding="utf-8")
+            files = [{"path": path, "category": closeout_probe.classify_path(path)} for path in paths]
+
+            commands = closeout_probe.validation_hints(files, root)
+
+        self.assertNotIn(CONSOLIDATED_PYTHON_RUNNER, commands)
+        self.assertIn("git diff --check", commands)
+        self.assertEqual(commands, list(dict.fromkeys(commands)))
 
     @PROPERTY_SETTINGS
     @given(

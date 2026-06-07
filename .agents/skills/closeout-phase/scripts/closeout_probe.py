@@ -221,6 +221,21 @@ def is_rust_workspace(repo_root: Path | None, paths: list[str]) -> bool:
     return any(Path(path).suffix == ".rs" or Path(path).name in {"Cargo.toml", "Cargo.lock"} for path in paths)
 
 
+def has_python_helper_changes(paths: list[str]) -> bool:
+    return any(
+        (
+            path.startswith("packages/skills/")
+            and "/scripts/" in path
+            and path.endswith(".py")
+        )
+        or path.startswith("packages/docs/tests/test_")
+        or path == "packages/docs/template/.make-docs/scripts/check_path_hygiene.py"
+        or path == "scripts/run-python-tests.py"
+        or path == "pyproject.toml"
+        for path in paths
+    )
+
+
 def validation_hints(files: list[dict[str, Any]], repo_root: Path | None = None) -> list[str]:
     paths = [file["path"] for file in files]
     categories = {file["category"] for file in files}
@@ -232,6 +247,12 @@ def validation_hints(files: list[dict[str, Any]], repo_root: Path | None = None)
         commands.append("python3 -B packages/skills/closeout-commit/scripts/test_closeout_helpers.py")
     if any(path.startswith("packages/skills/closeout-phase/scripts/") for path in paths):
         commands.append("python3 -B packages/skills/closeout-phase/scripts/test_closeout_helpers.py")
+    if (
+        has_python_helper_changes(paths)
+        and repo_root is not None
+        and (repo_root / "scripts" / "run-python-tests.py").exists()
+    ):
+        commands.append("python3 -B scripts/run-python-tests.py")
     if is_rust_workspace(repo_root, paths):
         commands.extend(
             [

@@ -21,7 +21,13 @@ roots under `packages/skills/`.
 
 ## Validation
 
-Run focused helper tests for any changed skill scripts, then run:
+Run focused helper tests for changed skill scripts, or run the full Python helper suite:
+
+```bash
+python3 -B scripts/run-python-tests.py
+```
+
+Then run:
 
 ```bash
 npm test -w make-docs -- consistency install skill-catalog skill-registry
