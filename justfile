@@ -15,6 +15,9 @@ dev:
 test:
     npm test -w make-docs
 
+test-python:
+    python3 -B scripts/run-python-tests.py
+
 install-cli-pack:
     cd {{cli_dir}} && npm run prepack
     cd {{cli_dir}} && npm pack

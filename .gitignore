@@ -6,3 +6,5 @@ __pycache__
 *.tgz
 .backup/*
 .inbox/*
+.hypothesis/
+.goose/ralph/
